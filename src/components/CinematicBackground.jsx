@@ -9,8 +9,8 @@ const renders = [
   },
   {
     id: "penthouse",
-    src: "/panoramas/Penthouse/penthouse.jpg",
-    title: "Penthouse Walkthrough",
+    src: "/panoramas/Penthouse/garden_area.jpg",
+    title: "Penthouse Garden Archviz",
   },
   {
     id: "garage",
