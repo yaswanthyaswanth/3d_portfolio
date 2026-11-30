@@ -581,15 +581,24 @@ function VirtualTourInner({ tourData, orderedIds, meshGlb }) {
 
   if (isMobile && !hasStartedMobile) {
     return (
-      <div style={{ width: "100%", height: "100vh", background: "#111", color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: 20 }}>
-        <h2 style={{ fontSize: 28, marginBottom: 15 }}>3D Walkthrough</h2>
-        <p style={{ marginBottom: 40, color: "#aaa", maxWidth: 300 }}>For the best interactive experience, this tour requires fullscreen landscape mode.</p>
-        <button 
-          onClick={handleMobileStart} 
-          style={{ padding: "16px 32px", fontSize: 18, fontWeight: "bold", background: "#3b6fe0", color: "#fff", border: "none", borderRadius: 12, cursor: "pointer", boxShadow: "0 4px 15px rgba(59, 111, 224, 0.4)" }}
-        >
-          Enter VR Tour
-        </button>
+      <div className="w-full h-screen bg-[#020203] text-white flex flex-col items-center justify-center text-center p-6 relative overflow-hidden">
+        <div className="liquid-glass-panel rounded-[28px] p-8 max-w-sm w-full flex flex-col items-center">
+          <span className="font-mono text-[10px] tracking-[0.22em] text-[#d4a373] uppercase mb-2">
+            INTERACTIVE TOUR
+          </span>
+          <h2 className="font-serif text-3xl text-white font-medium mb-3">
+            3D Walkthrough<span className="text-[#d4a373]">.</span>
+          </h2>
+          <p className="text-neutral-300 text-xs leading-relaxed mb-7 font-light">
+            For the best interactive experience, this tour requires fullscreen landscape mode.
+          </p>
+          <button
+            onClick={handleMobileStart}
+            className="rounded-full px-8 py-3.5 font-mono text-xs tracking-widest uppercase font-semibold bg-gradient-to-r from-[#d4a373] to-[#b3804d] text-black shadow-[0_0_25px_rgba(212,163,115,0.35)] cursor-pointer"
+          >
+            Enter VR Tour ↗
+          </button>
+        </div>
       </div>
     );
   }
@@ -602,7 +611,18 @@ function VirtualTourInner({ tourData, orderedIds, meshGlb }) {
           style={{ cursor: "none" }}
           gl={{ toneMapping: THREE.NoToneMapping }} // Preserves raw image colors without adding contrast/darkness
         >
-          <Suspense fallback={<Html center style={{ color: "#fff" }}>Loading panorama…</Html>}>
+          <Suspense
+            fallback={
+              <Html center>
+                <div className="liquid-glass-pill px-6 py-3 rounded-full flex items-center gap-3 whitespace-nowrap">
+                  <span className="w-3 h-3 rounded-full border-2 border-white/20 border-t-[#d4a373] animate-spin" />
+                  <span className="font-mono text-xs tracking-widest text-[#e0a96d] uppercase">
+                    Loading Panorama…
+                  </span>
+                </div>
+              </Html>
+            }
+          >
             
             {/* Background loader for the next panorama so it doesn't flicker */}
             {pendingNextId && (
@@ -674,26 +694,32 @@ function VirtualTourInner({ tourData, orderedIds, meshGlb }) {
 
 // ---- styles (inline for portability — move to your CSS/Tailwind) -------
 const pillStyle = {
-  background: "rgba(0,0,0,0.75)",
+  background: "linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(10,10,14,0.75) 100%)",
+  backdropFilter: "blur(8px)",
+  WebkitBackdropFilter: "blur(8px)",
+  border: "1px solid rgba(255,255,255,0.2)",
   color: "#fff",
-  padding: "4px 10px",
-  borderRadius: 20,
-  fontSize: 12,
+  padding: "5px 12px",
+  borderRadius: 999,
+  fontSize: 11,
+  fontFamily: "'Space Grotesk', monospace",
+  letterSpacing: "0.1em",
+  textTransform: "uppercase",
   whiteSpace: "nowrap",
 };
 
 const errorScreenStyle = {
   width: "100%",
   height: "100vh",
-  background: "#1a0f0f",
-  color: "#ffb4b4",
+  background: "#020203",
+  color: "#f5f5f7",
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
   justifyContent: "center",
   textAlign: "center",
-  fontFamily: "sans-serif",
-  gap: 8,
+  fontFamily: "'Space Grotesk', sans-serif",
+  gap: 10,
   padding: 20,
 };
 
@@ -702,14 +728,19 @@ const meshToggleButtonStyle = {
   top: 20,
   right: 20,
   zIndex: 10,
-  background: "#3b6fe0",
-  color: "#fff",
-  border: "none",
-  padding: "10px 18px",
-  borderRadius: 10,
-  fontFamily: "sans-serif",
-  fontSize: 14,
-  fontWeight: 700,
+  background: "linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%)",
+  backdropFilter: "blur(12px)",
+  WebkitBackdropFilter: "blur(12px)",
+  border: "1px solid rgba(212,163,115,0.4)",
+  boxShadow: "inset 0 1px 1px rgba(255,255,255,0.35), 0 10px 25px rgba(0,0,0,0.5)",
+  color: "#e0a96d",
+  padding: "10px 20px",
+  borderRadius: 999,
+  fontFamily: "'Space Grotesk', monospace",
+  fontSize: 11,
+  letterSpacing: "0.16em",
+  textTransform: "uppercase",
+  fontWeight: 600,
   cursor: "pointer",
 };
 
@@ -718,11 +749,17 @@ const hudStyle = {
   top: 20,
   left: 20,
   color: "#fff",
-  background: "rgba(0,0,0,0.4)",
-  padding: "6px 14px",
-  borderRadius: 6,
-  fontFamily: "sans-serif",
-  fontSize: 14,
+  background: "linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%)",
+  backdropFilter: "blur(12px)",
+  WebkitBackdropFilter: "blur(12px)",
+  border: "1px solid rgba(255,255,255,0.2)",
+  boxShadow: "inset 0 1px 1px rgba(255,255,255,0.35), 0 10px 25px rgba(0,0,0,0.5)",
+  padding: "8px 18px",
+  borderRadius: 999,
+  fontFamily: "'Cormorant Garamond', Georgia, serif",
+  fontSize: 18,
+  fontWeight: 500,
+  letterSpacing: "0.02em",
   pointerEvents: "none",
 };
 
@@ -749,21 +786,28 @@ const hotspotBarScrollStyle = {
 
 const hotspotTabStyle = {
   flexShrink: 0,
-  background: "rgba(20,20,25,0.8)",
-  color: "#ddd",
-  border: "none",
-  padding: "10px 18px",
+  background: "linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(5,5,8,0.65) 100%)",
+  backdropFilter: "blur(10px)",
+  WebkitBackdropFilter: "blur(10px)",
+  border: "1px solid rgba(255,255,255,0.18)",
+  color: "#d4d4d8",
+  padding: "9px 18px",
   borderRadius: 999,
-  fontFamily: "sans-serif",
-  fontSize: 14,
-  fontWeight: 600,
+  fontFamily: "'Space Grotesk', monospace",
+  fontSize: 11,
+  letterSpacing: "0.14em",
+  textTransform: "uppercase",
+  fontWeight: 500,
   cursor: "pointer",
   whiteSpace: "nowrap",
 };
 
 const hotspotTabActiveStyle = {
-  background: "#ffffff",
+  background: "linear-gradient(90deg, #d4a373 0%, #b3804d 100%)",
+  border: "1px solid #d4a373",
   color: "#000",
+  fontWeight: 600,
+  boxShadow: "0 0 20px rgba(212,163,115,0.35)",
 };
 
 const arrowButtonStyle = {
@@ -771,10 +815,12 @@ const arrowButtonStyle = {
   width: 36,
   height: 36,
   borderRadius: "50%",
-  border: "none",
-  background: "rgba(20,20,25,0.8)",
+  border: "1px solid rgba(255,255,255,0.18)",
+  background: "rgba(10,10,14,0.65)",
+  backdropFilter: "blur(10px)",
+  WebkitBackdropFilter: "blur(10px)",
   color: "#fff",
-  fontSize: 20,
+  fontSize: 18,
   cursor: "pointer",
   display: "flex",
   alignItems: "center",
@@ -815,8 +861,17 @@ export default function VirtualTour({
   
   if (!tourData) {
     return (
-      <div style={errorScreenStyle}>
-        <h3>Loading Virtual Tour Data...</h3>
+      <div className="w-full h-screen bg-[#020203] flex flex-col items-center justify-center relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,163,115,0.06)_0%,rgba(2,2,3,0.95)_70%)]" />
+        <div className="relative z-10 liquid-glass-panel rounded-[28px] px-10 py-9 flex flex-col items-center">
+          <div className="w-12 h-12 rounded-full border border-white/15 border-t-[#d4a373] animate-spin mb-5" />
+          <span className="font-mono text-[10px] tracking-[0.24em] text-[#d4a373] uppercase mb-1">
+            3D WALKTHROUGH
+          </span>
+          <h3 className="font-serif text-2xl text-white font-medium">
+            Preparing Environment<span className="text-[#d4a373]">.</span>
+          </h3>
+        </div>
       </div>
     );
   }

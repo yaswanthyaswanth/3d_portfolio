@@ -1,7 +1,8 @@
-import React, { Suspense, useEffect, useState } from "react";
-import { Canvas } from "@react-three/fiber";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Preload, useGLTF, Environment } from "@react-three/drei";
 import { EffectComposer, Bloom, Noise, Vignette } from "@react-three/postprocessing";
+import * as THREE from "three";
 
 import CanvasLoader from "../Loader";
 
@@ -26,6 +27,37 @@ class CanvasErrorBoundary extends React.Component {
 
 const Computers = ({ isMobile }) => {
   const computer = useGLTF("./desktop_pc/scene.gltf");
+  const pivotRef = useRef(null);
+
+  const scale = isMobile ? 0.55 : 0.65;
+  const basePosition = isMobile ? [0, -3.5, -3] : [2.2, -4.3, -4.0];
+  const baseRotation = [-0.01, -0.4, -0.05];
+
+  // Compute the character's heart/chest center in local space so rotation pivots there
+  // while keeping the exact same initial world placement on screen.
+  const { centerOffset, pivotWorldPos } = useMemo(() => {
+    if (!computer.scene) {
+      return { centerOffset: [0, 0, 0], pivotWorldPos: basePosition };
+    }
+    const box = new THREE.Box3().setFromObject(computer.scene);
+    const center = box.getCenter(new THREE.Vector3());
+    const euler = new THREE.Euler(...baseRotation);
+    const rotatedCenter = center.clone().multiplyScalar(scale).applyEuler(euler);
+    return {
+      centerOffset: [-center.x, -center.y, -center.z],
+      pivotWorldPos: [
+        basePosition[0] + rotatedCenter.x,
+        basePosition[1] + rotatedCenter.y,
+        basePosition[2] + rotatedCenter.z,
+      ],
+    };
+  }, [computer.scene, isMobile]);
+
+  useFrame((_, delta) => {
+    if (pivotRef.current) {
+      pivotRef.current.rotation.y += delta * 0.25;
+    }
+  });
 
   useEffect(() => {
     if (computer.scene) {
@@ -61,12 +93,14 @@ const Computers = ({ isMobile }) => {
         color="#8aaae5"
       />
 
-      <primitive
-        object={computer.scene}
-        scale={isMobile ? 0.55 : 0.65}
-        position={isMobile ? [0, -3.5, -3] : [1.8, -4.3, -2.2]}
-        rotation={[-0.01, -0.4, -0.05]}
-      />
+      <group
+        ref={pivotRef}
+        position={pivotWorldPos}
+        rotation={baseRotation}
+        scale={scale}
+      >
+        <primitive object={computer.scene} position={centerOffset} />
+      </group>
     </mesh>
   );
 };
@@ -113,8 +147,7 @@ const ComputersCanvas = () => {
               minPolarAngle={Math.PI / 2}
               minDistance={10}
               maxDistance={50}
-              autoRotate={true}
-              autoRotateSpeed={0.5} // Slowed down for cinematic feel
+              autoRotate={false}
             />
             <Computers isMobile={isMobile} />
 
