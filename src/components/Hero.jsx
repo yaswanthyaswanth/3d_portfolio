@@ -1,84 +1,111 @@
+import React from "react";
 import { motion } from "framer-motion";
-
 import { styles } from "../styles";
 import { ComputersCanvas } from "./canvas";
 
 const Hero = () => {
-  const textVariants = {
-    hidden: { y: "100%", opacity: 0 },
-    visible: (i) => ({
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 1.2,
-        ease: [0.77, 0, 0.17, 1], // Cinematic smooth ease
-        delay: i * 0.15,
-      },
-    }),
-  };
-
   return (
-    <section className={`relative w-full h-screen mx-auto overflow-hidden`}>
-      <div
-        className={`absolute inset-0 top-[120px] max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5 z-10 pointer-events-none`}
-      >
-        <div className='flex flex-col justify-center items-center mt-5'>
-          <div className='w-5 h-5 rounded-full bg-[#915EFF] shadow-[0_0_15px_rgba(145,94,255,0.9)]' />
-          <div className='w-1 sm:h-80 h-40 violet-gradient' />
-        </div>
-
-        <div className="pointer-events-auto mt-2">
-          <div className="overflow-hidden pb-2">
-            <motion.h1 
-              custom={1}
-              initial="hidden"
-              animate="visible"
-              variants={textVariants}
-              className={`${styles.heroHeadText} text-white`}
-            >
-              Hi, I'm <span className='text-[#915EFF] drop-shadow-[0_0_20px_rgba(145,94,255,0.7)]'>Yaswanth</span>
-            </motion.h1>
-          </div>
-          
-          <div className="overflow-hidden">
-            <motion.p 
-              custom={2}
-              initial="hidden"
-              animate="visible"
-              variants={textVariants}
-              className={`${styles.heroSubText} mt-2 text-white-100 max-w-2xl font-light leading-relaxed`}
-            >
-              I specialize in 3D modeling, texturing, and <br className='sm:block hidden' />
-              game development using Unreal Engine and Unity, 
-              bringing immersive worlds and game-ready assets to life.
-            </motion.p>
-          </div>
-        </div>
-      </div>
-
-      <div className="absolute inset-0 w-full h-full opacity-90 mix-blend-screen pointer-events-auto">
+    <section className="relative w-full min-h-screen mx-auto overflow-hidden flex flex-col justify-between pt-28 pb-10 sm:py-0 sm:justify-center">
+      {/* 3D Canvas Background Overlay */}
+      <div className="absolute inset-0 w-full h-full pointer-events-auto z-0 opacity-90">
         <ComputersCanvas />
       </div>
 
-      {/* Cinematic vignette overlay on the canvas */}
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(2,2,2,0.8)_100%)] z-0" />
+      {/* Vertical Side Tracker (Left Edge) */}
+      <div className="hidden lg:flex absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 origin-left items-center gap-3 z-10 pointer-events-none">
+        <span className="font-mono text-[10px] tracking-[0.28em] text-neutral-500 uppercase">
+          PORTFOLIO — 2026
+        </span>
+        <div className="w-10 h-[1px] bg-neutral-700" />
+      </div>
 
-      <div className='absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center z-10'>
-        <a href='#about'>
-          <div className='w-[35px] h-[64px] rounded-3xl border-4 border-white/30 hover:border-white/80 transition-colors flex justify-center items-start p-2 backdrop-blur-sm'>
-            <motion.div
-              animate={{
-                y: [0, 24, 0],
-              }}
-              transition={{
-                duration: 2, // slower cinematic bob
-                repeat: Infinity,
-                repeatType: "loop",
-                ease: "easeInOut"
-              }}
-              className='w-3 h-3 rounded-full bg-white mb-1 shadow-[0_0_10px_rgba(255,255,255,1)]'
-            />
-          </div>
+      {/* Main Content Container */}
+      <div className={`relative z-10 max-w-7xl mx-auto ${styles.paddingX} w-full flex flex-col justify-center`}>
+        <div className="max-w-2xl mt-6 sm:mt-12">
+          {/* Kicker */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="flex items-center gap-2 mb-3"
+          >
+            <span className="w-6 h-[1.5px] bg-[#d4a373]" />
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#d4a373] font-medium">
+              3D ARTIST · UNREAL DEVELOPER
+            </span>
+          </motion.div>
+
+          {/* Heading */}
+          <motion.h1
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.1 }}
+            className="font-serif text-[48px] sm:text-[76px] lg:text-[96px] text-white font-medium leading-[1.02] tracking-tight drop-shadow-[0_10px_25px_rgba(0,0,0,0.7)]"
+          >
+            Worlds that <br />
+            <span className="text-[#f5f5f7]">feel </span>
+            <span className="italic font-normal text-[#d4a373] drop-shadow-[0_0_35px_rgba(212,163,115,0.3)]">
+              real.
+            </span>
+          </motion.h1>
+
+          {/* Subtext */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="mt-5 text-neutral-300 text-sm sm:text-base leading-relaxed max-w-xl font-light"
+          >
+            I specialize in 3D modeling, texturing and game development with
+            Unreal Engine and Unity — building immersive environments and
+            game-ready assets that hold up close.
+          </motion.p>
+
+          {/* Bottom Liquid Glass Metadata Pill */}
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.3 }}
+            className="mt-8 liquid-glass-panel rounded-2xl p-4 sm:p-5 flex flex-wrap items-center gap-6 sm:gap-10 max-w-lg"
+          >
+            <div>
+              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-neutral-400">
+                Based in
+              </p>
+              <p className="text-xs sm:text-sm font-medium text-white mt-0.5">
+                Bangalore, IN
+              </p>
+            </div>
+            <div className="w-[1px] h-8 bg-white/10 hidden sm:block" />
+            <div>
+              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-neutral-400">
+                Focus
+              </p>
+              <p className="text-xs sm:text-sm font-medium text-white mt-0.5">
+                Unreal / Environment
+              </p>
+            </div>
+            <div className="w-[1px] h-8 bg-white/10 hidden sm:block" />
+            <div>
+              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-neutral-400">
+                Status
+              </p>
+              <p className="text-xs sm:text-sm font-medium text-[#e0a96d] mt-0.5 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                Open to work
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Bottom Scroll Indicator */}
+      <div className={`relative z-10 max-w-7xl mx-auto ${styles.paddingX} w-full mt-10 sm:mt-16`}>
+        <a href="#about" className="inline-flex items-center gap-2 group">
+          <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.25em] text-neutral-500 uppercase group-hover:text-neutral-300 transition-colors">
+            SCROLL |
+          </span>
+          <div className="w-6 h-[1px] bg-neutral-700 group-hover:w-10 group-hover:bg-[#d4a373] transition-all" />
         </a>
       </div>
     </section>

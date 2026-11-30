@@ -60,12 +60,12 @@ const Computers = ({ isMobile }) => {
         intensity={0.5}
         color="#8aaae5"
       />
-      
+
       <primitive
         object={computer.scene}
         scale={isMobile ? 0.55 : 0.65}
-        position={isMobile ? [0, -3.5, -3] : [0, -4.5, -2.5]}
-        rotation={[-0.01, -0.5, -0.1]}
+        position={isMobile ? [0, -3.5, -3] : [1.8, -4.3, -2.2]}
+        rotation={[-0.01, -0.4, -0.05]}
       />
     </mesh>
   );
@@ -94,14 +94,14 @@ const ComputersCanvas = () => {
       <CanvasErrorBoundary>
         <Canvas
           frameloop='always' // required for animated noise
-          shadows={!isMobile} 
+          shadows={!isMobile}
           dpr={isMobile ? 1 : [1, 2]}
           camera={{ position: [20, 3, 5], fov: 25 }}
-          gl={{ 
-            preserveDrawingBuffer: false, 
+          gl={{
+            preserveDrawingBuffer: false,
             alpha: true,
             antialias: false, // Turn off MSAA for postprocessing
-            powerPreference: "high-performance" 
+            powerPreference: "high-performance"
           }}
           className="touch-pinch-zoom"
         >

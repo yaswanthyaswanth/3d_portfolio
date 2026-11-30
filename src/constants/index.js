@@ -3,6 +3,7 @@ import {
   backend,
   creator,
   web,
+  unreal,
   javascript,
   typescript,
   css,
@@ -24,14 +25,14 @@ export const navLinks = [
 ];
 
 const services = [
-  { title: "Unreal Developer", icon: web },
-  { title: "VR/AR Developer", icon: mobile },
-  { title: "3D Generalist", icon: backend },
-  { title: "Lens Studio developer", icon: creator },
+  { title: "Unreal Developer", icon: web, idTag: "01" },
+  { title: "VR/AR Developer", icon: mobile, idTag: "02" },
+  { title: "3D Generalist", icon: css, idTag: "03" },
+  { title: "Lens Studio developer", icon: creator, idTag: "04" },
 ];
 
 const technologies = [
-  { name: "Unreal", icon: javascript, percentage: 80 },
+  { name: "Unreal", icon: web, percentage: 80 },
   { name: "Blender", icon: css, percentage: 95 },
   { name: "Unity", icon: typescript, percentage: 50 },
   { name: "Gaea", icon: reactjs, percentage: 60 },

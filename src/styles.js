@@ -4,14 +4,14 @@ const styles = {
   padding: "sm:px-16 px-6 sm:py-16 py-10",
 
   heroHeadText:
-    "font-black text-white lg:text-[80px] sm:text-[60px] xs:text-[50px] text-[40px] lg:leading-[98px] mt-2",
+    "font-serif font-medium text-white lg:text-[84px] sm:text-[64px] xs:text-[48px] text-[38px] lg:leading-[92px] leading-tight tracking-tight",
   heroSubText:
-    "text-[#dfd9ff] font-medium lg:text-[30px] sm:text-[26px] xs:text-[20px] text-[16px] lg:leading-[40px]",
+    "text-neutral-300 font-sans font-light lg:text-[18px] sm:text-[16px] text-[15px] leading-relaxed",
 
   sectionHeadText:
-    "text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px]",
+    "text-white font-serif font-medium md:text-[54px] sm:text-[44px] xs:text-[34px] text-[30px] tracking-tight",
   sectionSubText:
-    "sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider",
+    "text-[12px] font-mono uppercase tracking-[0.2em] text-[#d4a373] font-medium",
 };
 
 export { styles };

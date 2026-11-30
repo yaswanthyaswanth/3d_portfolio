@@ -1,22 +1,26 @@
+import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Tilt from "react-parallax-tilt";
-import { fadeIn } from "../utils/motion";
+import { fadeIn, textVariant } from "../utils/motion";
 import { github, frame } from "../assets";
 import { projects } from "../constants";
 import { SectionWrapper } from "../hoc";
-import { styles } from "../styles";
-import { useRef } from "react";
 
-const ProjectCard = ({ index, name, description, tags, video, source_code_link }) => {
+const ProjectCard = ({
+  index,
+  name,
+  description,
+  tags,
+  video,
+  source_code_link,
+}) => {
   const cardRef = useRef(null);
 
-  // Track scroll progress of the card
   const { scrollYProgress } = useScroll({
     target: cardRef,
-    offset: ["start end", "0.80 end"], // Zoom-out ends when card is 5% visible
+    offset: ["start end", "0.80 end"],
   });
 
-  // Map scroll progress (0 to 1) to scale
   const scale = useTransform(scrollYProgress, [0, 1], [3, 1]);
 
   return (
@@ -27,11 +31,11 @@ const ProjectCard = ({ index, name, description, tags, video, source_code_link }
     >
       <Tilt
         options={{
-          max: 45,
+          max: 25,
           scale: 1,
           speed: 450,
         }}
-        className="bg-tertiary p-5 rounded-2xl sm:w-[900px] w-full mx-auto"
+        className="liquid-glass-card p-6 sm:p-8 rounded-[28px] sm:w-[900px] w-full mx-auto"
       >
         <motion.div
           style={{ scale }}
@@ -42,7 +46,7 @@ const ProjectCard = ({ index, name, description, tags, video, source_code_link }
           <img
             src={frame}
             alt="phone-frame"
-            className="w-full h-full object-contain absolute top-0 left-0 z-10 frame-image"
+            className="w-full h-full object-contain absolute top-0 left-0 z-10 frame-image pointer-events-none"
           />
 
           {/* Video playing inside the frame */}
@@ -58,42 +62,50 @@ const ProjectCard = ({ index, name, description, tags, video, source_code_link }
               Your browser does not support the video tag.
             </video>
           ) : (
-            <div className="w-[70%] h-[80%] object-cover absolute video-inside-frame z-0 bg-gray-500 flex items-center justify-center">
-              <p className="text-white">No Video Available</p>
+            <div className="w-[70%] h-[80%] object-cover absolute video-inside-frame z-0 bg-neutral-800 flex items-center justify-center">
+              <p className="text-white font-mono text-sm">No Video Available</p>
             </div>
           )}
 
-          {/* GitHub link icon */}
+          {/* Link icon */}
           <div className="absolute inset-0 flex justify-end m-3 card-img_hover z-20">
             <div
               onClick={() => window.open(source_code_link, "_blank")}
-              className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
+              className="w-10 h-10 rounded-full liquid-glass-pill flex justify-center items-center cursor-pointer hover:border-[#d4a373]/60 transition-all"
             >
               <img
                 src={github}
                 alt="source code"
-                className="w-1/2 h-1/2 object-contain"
+                className="w-1/2 h-1/2 object-contain filter invert"
               />
             </div>
           </div>
         </motion.div>
 
         {/* Project details */}
-        <div className="mt-5">
-          <h3 className="text-white font-bold text-[24px]">{name}</h3>
-          <p className="mt-2 text-secondary text-[14px]">{description}</p>
-        </div>
+        {name && (
+          <div className="mt-6">
+            <h3 className="font-serif text-white font-medium text-2xl">{name}</h3>
+            {description && (
+              <p className="mt-2 text-neutral-300 text-sm leading-relaxed font-light">
+                {description}
+              </p>
+            )}
+          </div>
+        )}
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <p
-              key={`${name}-${tag.name}`}
-              className={`text-[14px] ${tag.color}`}
-            >
-              #{tag.name}
-            </p>
-          ))}
-        </div>
+        {tags && tags.length > 0 && tags[0].name !== "########" && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <p
+                key={`${name}-${tag.name}`}
+                className={`text-xs font-mono tracking-wider ${tag.color}`}
+              >
+                #{tag.name}
+              </p>
+            ))}
+          </div>
+        )}
       </Tilt>
     </motion.div>
   );
@@ -102,31 +114,31 @@ const ProjectCard = ({ index, name, description, tags, video, source_code_link }
 const Works = () => {
   return (
     <>
-      <motion.div>
-        <p className={`${styles.sectionSubText} `}>My work</p>
-        <h2 className={`${styles.sectionHeadText}`}>Projects.</h2>
-      </motion.div>
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+        <motion.div variants={textVariant()}>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="w-6 h-[1.5px] bg-[#d4a373]" />
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#d4a373] font-medium">
+              04 — SELECTED WORK
+            </span>
+          </div>
 
-      <div className="w-full flex">
+          <h2 className="font-serif text-5xl sm:text-7xl text-white font-medium tracking-tight">
+            Projects<span className="text-[#d4a373]">.</span>
+          </h2>
+        </motion.div>
+
         <motion.p
-          variants={fadeIn("", "", 0.1, 1)}
-          className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]"
+          variants={fadeIn("left", "tween", 0.2, 1)}
+          className="text-neutral-300 text-sm sm:text-base max-w-xl leading-relaxed font-light"
         >
-          As a 3D artist and Unreal Engine developer, I specialize in creating 
-          immersive 3D gaming experiences. My portfolio features a VR zombie
-          survival game developed for Meta Quest 3, where I was responsible for 
-          designing realistic 3D assets and implementing engaging gameplay 
-          mechanics to deliver an intense virtual reality experience. Additionally,
-          I've developed various 3D games that emphasize compelling storytelling
-          and intuitive design. My work also includes interactive AR filters created
-          using Lens Studio, blending 3D artistry with real-time user interaction.
-          These projects reflect my ability to tackle complex challenges, 
-          adapt to various technologies, and manage projects effectively from 
-          conception to completion.
+          As a 3D artist and Unreal Engine developer, I specialize in creating
+          immersive 3D gaming experiences — from VR survival games built for Meta
+          Quest 3 to real-time interactive environments and custom AR experiences.
         </motion.p>
       </div>
 
-      <div className="mt-20 flex flex-wrap gap-7">
+      <div className="mt-10 flex flex-wrap gap-7">
         {projects.map((project, index) => (
           <ProjectCard key={`project-${index}`} index={index} {...project} />
         ))}
