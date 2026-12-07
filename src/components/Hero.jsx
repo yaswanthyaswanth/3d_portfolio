@@ -6,19 +6,6 @@ import { ComputersCanvas } from "./canvas";
 const Hero = () => {
   return (
     <section className="relative w-full min-h-screen mx-auto overflow-hidden flex flex-col justify-between pt-28 pb-10 sm:py-0 sm:justify-center">
-      {/* 3D Canvas Background Overlay */}
-      <div className="absolute inset-0 w-full h-full pointer-events-auto z-0 opacity-90">
-        <ComputersCanvas />
-      </div>
-
-      {/* Vertical Side Tracker (Left Edge) */}
-      <div className="hidden lg:flex absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 origin-left items-center gap-3 z-10 pointer-events-none">
-        <span className="font-mono text-[10px] tracking-[0.28em] text-neutral-500 uppercase">
-          PORTFOLIO — 2026
-        </span>
-        <div className="w-10 h-[1px] bg-neutral-700" />
-      </div>
-
       {/* Main Content Container */}
       <div className={`relative z-10 max-w-7xl mx-auto ${styles.paddingX} w-full flex flex-col justify-center`}>
         <div className="max-w-2xl mt-6 sm:mt-12">
@@ -99,8 +86,21 @@ const Hero = () => {
         </div>
       </div>
 
+      {/* 3D Canvas: stacked below text on mobile, full-screen background on sm+ */}
+      <div className="relative w-full h-[380px] mt-4 sm:mt-0 sm:absolute sm:inset-0 sm:h-full pointer-events-auto z-0 opacity-90">
+        <ComputersCanvas />
+      </div>
+
+      {/* Vertical Side Tracker (Left Edge) */}
+      <div className="hidden lg:flex absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 origin-left items-center gap-3 z-10 pointer-events-none">
+        <span className="font-mono text-[10px] tracking-[0.28em] text-neutral-500 uppercase">
+          PORTFOLIO — 2026
+        </span>
+        <div className="w-10 h-[1px] bg-neutral-700" />
+      </div>
+
       {/* Bottom Scroll Indicator */}
-      <div className={`relative z-10 max-w-7xl mx-auto ${styles.paddingX} w-full mt-10 sm:mt-16`}>
+      <div className={`relative z-10 max-w-7xl mx-auto ${styles.paddingX} w-full mt-4 sm:mt-16`}>
         <a href="#about" className="inline-flex items-center gap-2 group">
           <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.25em] text-neutral-500 uppercase group-hover:text-neutral-300 transition-colors">
             SCROLL |

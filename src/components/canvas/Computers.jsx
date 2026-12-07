@@ -29,8 +29,8 @@ const Computers = ({ isMobile }) => {
   const computer = useGLTF("./desktop_pc/scene.gltf");
   const pivotRef = useRef(null);
 
-  const scale = isMobile ? 0.55 : 0.65;
-  const basePosition = isMobile ? [0, -3.5, -3] : [2.2, -4.3, -4.0];
+  const scale = isMobile ? 0.62 : 0.65;
+  const basePosition = isMobile ? [0, -2.8, -1.0] : [2.2, -4.3, -4.0];
   const baseRotation = [-0.01, -0.4, -0.05];
 
   // Compute the character's heart/chest center in local space so rotation pivots there
@@ -109,7 +109,7 @@ const ComputersCanvas = () => {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 500px)");
+    const mediaQuery = window.matchMedia("(max-width: 639px)");
     setIsMobile(mediaQuery.matches);
 
     const handleMediaQueryChange = (event) => {
