@@ -105,9 +105,11 @@ const projectShowcase1 = [
     image: "projects/project1.jpg",
   },
   {
-    title: "Character Model",
-    description: "HIGH-DETAIL CHARACTER FOR VR GAME",
+    title: "Interior 360° Render",
+    description: "Interior 360° view render in Blender · #Blender #Antigravity",
     image: "projects/project2.jpg",
+    badge: "AI",
+    is360: true,
   },
   {
     title: "AR Lens Effect",
@@ -300,18 +302,25 @@ const Feedbacks = () => {
               onClick={() =>
                 project.isGallery
                   ? setSelected360Image({
-                      images: project.galleryImages,
-                      currentIndex: 0,
-                    })
-                  : window.open(`/images/${project.image}`, "_blank")
+                    images: project.galleryImages,
+                    currentIndex: 0,
+                  })
+                  : project.is360
+                    ? setSelected360Image(project.image)
+                    : window.open(`/images/${project.image}`, "_blank")
               }
             >
+              {project.badge && (
+                <span className="absolute top-3 right-3 z-10 pointer-events-none px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#d4a373]/50 text-[#d4a373] font-mono text-[11px] font-semibold uppercase tracking-widest shadow-lg">
+                  {project.badge}
+                </span>
+              )}
               <img
                 src={`/images/${project.image}`}
                 alt={project.title}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              {project.isGallery && (
+              {(project.isGallery || project.is360) && (
                 <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="flex flex-col items-center gap-3">
                     <div className="w-14 h-14 rounded-full liquid-glass-pill flex items-center justify-center text-white">
@@ -426,41 +435,37 @@ const Feedbacks = () => {
         <div className="flex gap-3 flex-wrap">
           <button
             onClick={() => setActiveSection("showcase1")}
-            className={`py-2 px-5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-all ${
-              activeSection === "showcase1"
+            className={`py-2 px-5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-all ${activeSection === "showcase1"
                 ? "bg-[#d4a373] text-black shadow-[0_0_20px_rgba(212,163,115,0.4)]"
                 : "liquid-glass-pill text-neutral-400 hover:text-white hover:border-white/30"
-            }`}
+              }`}
           >
             Unreal
           </button>
           <button
             onClick={() => setActiveSection("beforeAfter")}
-            className={`py-2 px-5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-all ${
-              activeSection === "beforeAfter"
+            className={`py-2 px-5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-all ${activeSection === "beforeAfter"
                 ? "bg-[#d4a373] text-black shadow-[0_0_20px_rgba(212,163,115,0.4)]"
                 : "liquid-glass-pill text-neutral-400 hover:text-white hover:border-white/30"
-            }`}
+              }`}
           >
             Blender
           </button>
           <button
             onClick={() => setActiveSection("showcase2")}
-            className={`py-2 px-5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-all ${
-              activeSection === "showcase2"
+            className={`py-2 px-5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-all ${activeSection === "showcase2"
                 ? "bg-[#d4a373] text-black shadow-[0_0_20px_rgba(212,163,115,0.4)]"
                 : "liquid-glass-pill text-neutral-400 hover:text-white hover:border-white/30"
-            }`}
+              }`}
           >
             2D Game
           </button>
           <button
             onClick={() => setActiveSection("showcase3")}
-            className={`py-2 px-5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-all ${
-              activeSection === "showcase3"
+            className={`py-2 px-5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-all ${activeSection === "showcase3"
                 ? "bg-[#d4a373] text-black shadow-[0_0_20px_rgba(212,163,115,0.4)]"
                 : "liquid-glass-pill text-neutral-400 hover:text-white hover:border-white/30"
-            }`}
+              }`}
           >
             3D Game
           </button>
@@ -568,11 +573,10 @@ const Feedbacks = () => {
                 />
                 <ZoomHandler />
                 <Panorama
-                  url={`/images/${
-                    selected360Image.images
+                  url={`/images/${selected360Image.images
                       ? selected360Image.images[selected360Image.currentIndex]
                       : selected360Image
-                  }`}
+                    }`}
                 />
               </Canvas>
             </Suspense>
