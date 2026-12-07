@@ -40,7 +40,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.1 }}
-            className="font-serif text-[48px] sm:text-[76px] lg:text-[96px] text-white font-medium leading-[1.02] tracking-tight drop-shadow-[0_10px_25px_rgba(0,0,0,0.7)]"
+            className="font-serif text-[42px] sm:text-[76px] lg:text-[96px] text-white font-medium leading-[1.02] tracking-tight drop-shadow-[0_10px_25px_rgba(0,0,0,0.7)]"
           >
             Worlds that <br />
             <span className="text-[#f5f5f7]">feel </span>

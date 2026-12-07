@@ -123,7 +123,7 @@ const Works = () => {
             </span>
           </div>
 
-          <h2 className="font-serif text-5xl sm:text-7xl text-white font-medium tracking-tight">
+          <h2 className="font-serif text-4xl sm:text-6xl lg:text-7xl text-white font-medium tracking-tight">
             Projects<span className="text-[#d4a373]">.</span>
           </h2>
         </motion.div>

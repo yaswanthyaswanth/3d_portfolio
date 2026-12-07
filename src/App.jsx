@@ -21,7 +21,7 @@ import CinematicBackground from "./components/CinematicBackground";
 
 const Home = () => {
   return (
-    <div className="relative z-0 bg-primary min-h-screen">
+    <div className="relative z-0 bg-primary min-h-screen overflow-x-hidden w-full">
       <CinematicBackground />
       <Preloader />
       <Navbar />

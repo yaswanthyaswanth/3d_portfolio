@@ -87,7 +87,7 @@ const Experience = () => {
 
         {/* Heading */}
         <div className="flex items-center gap-4">
-          <h2 className="font-serif text-5xl sm:text-7xl text-white font-medium tracking-tight">
+          <h2 className="font-serif text-4xl sm:text-6xl lg:text-7xl text-white font-medium tracking-tight">
             Education & work experience<span className="text-[#d4a373]">.</span>
           </h2>
           <div className="w-10 h-10 rounded-full border border-[#d4a373]/30 hidden sm:flex items-center justify-center">

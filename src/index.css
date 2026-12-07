@@ -13,6 +13,12 @@
        color-scheme: dark;
      }
 
+     html,
+     body {
+       overflow-x: hidden;
+       max-width: 100%;
+     }
+
      /* Liquid Glass 4 Iterations System */
      /* 1. Frosted */
      .glass-frosted {
@@ -202,10 +208,14 @@
 
      @media (max-width: 640px) {
        .frame-container {
-         transform: scale(1.45);
+         transform: scale(1);
          transform-origin: center;
-         margin-top: 25px;
-         margin-bottom: 25px;
+         margin-top: 12px;
+         margin-bottom: 12px;
+       }
+       .frame-image {
+         left: 0;
+         width: 100%;
        }
        .video-inside-frame {
          border-radius: 12px;

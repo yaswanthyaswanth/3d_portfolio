@@ -22,7 +22,7 @@ const Contact = () => {
         </div>
 
         {/* Heading */}
-        <h2 className="font-serif text-5xl sm:text-7xl lg:text-[80px] text-white font-medium leading-[1.05] tracking-tight">
+        <h2 className="font-serif text-4xl sm:text-7xl lg:text-[80px] text-white font-medium leading-[1.05] tracking-tight">
           Let's build <br />
           <span>something</span>
           <span className="text-[#d4a373]">.</span>
@@ -39,29 +39,29 @@ const Contact = () => {
           {/* Row 1: Email */}
           <a
             href="mailto:yaswanthyaswanth76@gmail.com"
-            className="w-full rounded-full liquid-glass-pill px-6 sm:px-8 py-3.5 sm:py-4 flex items-center justify-between group hover:border-[#d4a373]/50 transition-all cursor-pointer"
+            className="w-full rounded-full liquid-glass-pill px-4 sm:px-8 py-3.5 sm:py-4 flex items-center justify-between gap-2 group hover:border-[#d4a373]/50 transition-all cursor-pointer"
           >
-            <div className="flex items-center gap-4 sm:gap-6">
-              <span className="font-mono text-xs text-neutral-500 font-medium">
+            <div className="flex items-center gap-3 sm:gap-6 min-w-0">
+              <span className="font-mono text-xs text-neutral-500 font-medium shrink-0">
                 01
               </span>
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center p-2 group-hover:scale-105 transition-transform">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center p-2 shrink-0 group-hover:scale-105 transition-transform">
                 <img
                   src="/assets/email-icon.png"
                   alt="Email"
                   className="w-5 h-5 object-contain filter brightness-95"
                 />
               </div>
-              <div className="flex flex-col">
+              <div className="flex flex-col min-w-0">
                 <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-neutral-400">
                   EMAIL
                 </span>
-                <span className="text-xs sm:text-sm font-medium text-white group-hover:text-[#e0a96d] transition-colors">
+                <span className="text-xs sm:text-sm font-medium text-white group-hover:text-[#e0a96d] transition-colors truncate">
                   yaswanthyaswanth76@gmail.com
                 </span>
               </div>
             </div>
-            <span className="text-neutral-500 group-hover:text-white transition-colors text-sm sm:text-base font-mono">
+            <span className="text-neutral-500 group-hover:text-white transition-colors text-sm sm:text-base font-mono shrink-0">
               ↗
             </span>
           </a>
@@ -71,29 +71,29 @@ const Contact = () => {
             href="https://www.linkedin.com/in/yaswanth-s-844773187/"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full rounded-full liquid-glass-pill px-6 sm:px-8 py-3.5 sm:py-4 flex items-center justify-between group hover:border-[#d4a373]/50 transition-all cursor-pointer"
+            className="w-full rounded-full liquid-glass-pill px-4 sm:px-8 py-3.5 sm:py-4 flex items-center justify-between gap-2 group hover:border-[#d4a373]/50 transition-all cursor-pointer"
           >
-            <div className="flex items-center gap-4 sm:gap-6">
-              <span className="font-mono text-xs text-neutral-500 font-medium">
+            <div className="flex items-center gap-3 sm:gap-6 min-w-0">
+              <span className="font-mono text-xs text-neutral-500 font-medium shrink-0">
                 02
               </span>
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center p-2 group-hover:scale-105 transition-transform">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center p-2 shrink-0 group-hover:scale-105 transition-transform">
                 <img
                   src="/assets/linkedin-icon.png"
                   alt="LinkedIn"
                   className="w-5 h-5 object-contain filter brightness-95"
                 />
               </div>
-              <div className="flex flex-col">
+              <div className="flex flex-col min-w-0">
                 <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-neutral-400">
                   LINKEDIN
                 </span>
-                <span className="text-xs sm:text-sm font-medium text-white group-hover:text-[#e0a96d] transition-colors">
+                <span className="text-xs sm:text-sm font-medium text-white group-hover:text-[#e0a96d] transition-colors truncate">
                   linkedin.com/in/yaswanth-sundar
                 </span>
               </div>
             </div>
-            <span className="text-neutral-500 group-hover:text-white transition-colors text-sm sm:text-base font-mono">
+            <span className="text-neutral-500 group-hover:text-white transition-colors text-sm sm:text-base font-mono shrink-0">
               ↗
             </span>
           </a>
@@ -103,29 +103,29 @@ const Contact = () => {
             href="https://www.artstation.com/yaswanthsundar"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full rounded-full liquid-glass-pill px-6 sm:px-8 py-3.5 sm:py-4 flex items-center justify-between group hover:border-[#d4a373]/50 transition-all cursor-pointer"
+            className="w-full rounded-full liquid-glass-pill px-4 sm:px-8 py-3.5 sm:py-4 flex items-center justify-between gap-2 group hover:border-[#d4a373]/50 transition-all cursor-pointer"
           >
-            <div className="flex items-center gap-4 sm:gap-6">
-              <span className="font-mono text-xs text-neutral-500 font-medium">
+            <div className="flex items-center gap-3 sm:gap-6 min-w-0">
+              <span className="font-mono text-xs text-neutral-500 font-medium shrink-0">
                 03
               </span>
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center p-2 group-hover:scale-105 transition-transform">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center p-2 shrink-0 group-hover:scale-105 transition-transform">
                 <img
                   src="/assets/artstation-icon.png"
                   alt="ArtStation"
                   className="w-5 h-5 object-contain filter brightness-95"
                 />
               </div>
-              <div className="flex flex-col">
+              <div className="flex flex-col min-w-0">
                 <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-neutral-400">
                   ARTSTATION
                 </span>
-                <span className="text-xs sm:text-sm font-medium text-white group-hover:text-[#e0a96d] transition-colors">
+                <span className="text-xs sm:text-sm font-medium text-white group-hover:text-[#e0a96d] transition-colors truncate">
                   yaswanthsundar.artstation.com
                 </span>
               </div>
             </div>
-            <span className="text-neutral-500 group-hover:text-white transition-colors text-sm sm:text-base font-mono">
+            <span className="text-neutral-500 group-hover:text-white transition-colors text-sm sm:text-base font-mono shrink-0">
               ↗
             </span>
           </a>
