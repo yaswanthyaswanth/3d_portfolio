@@ -4,7 +4,7 @@ import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import { textVariant } from "../utils/motion";
 import { Canvas, useThree } from "@react-three/fiber";
-import { OrbitControls, useTexture, useVideoTexture } from "@react-three/drei";
+import { OrbitControls, useTexture, useVideoTexture, Html } from "@react-three/drei";
 import * as THREE from "three";
 
 const PanoramaImage = ({ url }) => {
@@ -15,7 +15,7 @@ const PanoramaImage = ({ url }) => {
   texture.magFilter = THREE.LinearFilter;
   texture.needsUpdate = true;
   return (
-    <mesh>
+    <mesh scale={[-1, 1, 1]}>
       <sphereGeometry args={[500, 60, 40]} />
       <meshBasicMaterial map={texture} side={THREE.BackSide} />
     </mesh>
@@ -26,7 +26,7 @@ const PanoramaVideo = ({ url }) => {
   const texture = useVideoTexture(url, { muted: true, loop: true, start: true });
   texture.encoding = THREE.sRGBEncoding;
   return (
-    <mesh>
+    <mesh scale={[-1, 1, 1]}>
       <sphereGeometry args={[500, 60, 40]} />
       <meshBasicMaterial map={texture} side={THREE.BackSide} />
     </mesh>
@@ -72,10 +72,14 @@ const imageComparisons = [
     afterImage: "blender_comparisons/after2.jpg",
   },
   {
-    title: "Forklift Truck",
-    description: "#Blender #substance",
-    beforeImage: "blender_comparisons/before3.jpg",
-    afterImage: "blender_comparisons/after3.jpg",
+    title: "Interior 360° Render",
+    description: "Interior 360° view render in Blender · #Blender #Antigravity",
+    beforeImage: "blender_comparisons/Interior_Before.png",
+    afterImage: "blender_comparisons/Interior_After.png",
+    badge: "AI",
+    is360: true,
+    beforeOnLeft: true,
+    initialCameraPos: [0.068, 0, -0.073],
   },
   {
     title: "WOODEN_WAGON",
@@ -175,6 +179,7 @@ const Feedbacks = () => {
   );
   const [activeSection, setActiveSection] = useState("showcase1");
   const [selected360Image, setSelected360Image] = useState(null);
+  const [viewMode, setViewMode] = useState("render");
   const containerRefs = useRef([]);
 
   const handleSliderStart = (index, clientX, isTouch = false) => {
@@ -224,6 +229,16 @@ const Feedbacks = () => {
     handleSliderStart(index, e.touches[0].clientX, true);
   };
 
+  const openComparison360 = (comparison) => {
+    setViewMode("render");
+    setSelected360Image({
+      beforeImage: comparison.beforeImage,
+      afterImage: comparison.afterImage,
+      title: comparison.title,
+      initialCameraPos: comparison.initialCameraPos,
+    });
+  };
+
   const getContent = () => {
     switch (activeSection) {
       case "beforeAfter":
@@ -236,30 +251,52 @@ const Feedbacks = () => {
               className="relative w-full h-[360px] sm:h-[400px] rounded-2xl overflow-hidden"
               ref={(el) => (containerRefs.current[index] = el)}
             >
-              <img
-                src={`/images/${comparison.beforeImage}`}
-                alt={`Before ${comparison.title}`}
-                className="absolute inset-0 w-full h-full object-cover cursor-pointer"
-                onClick={() =>
-                  window.open(`/images/${comparison.beforeImage}`, "_blank")
-                }
-              />
-              <div
-                className="absolute inset-0 overflow-hidden cursor-pointer"
-                style={{
-                  clipPath: `inset(0 ${100 - sliderPositions[index]}% 0 0)`,
-                }}
-                onClick={() =>
-                  window.open(`/images/${comparison.afterImage}`, "_blank")
-                }
-              >
-                <img
-                  src={`/images/${comparison.afterImage}`}
-                  alt={`After ${comparison.title}`}
-                  className="w-full h-full object-cover"
-                  style={{ position: "absolute", top: 0, left: 0 }}
-                />
-              </div>
+              {comparison.badge && (
+                <span className="absolute top-3 right-3 z-20 pointer-events-none px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#d4a373]/50 text-[#d4a373] font-mono text-[11px] font-semibold uppercase tracking-widest shadow-lg">
+                  {comparison.badge}
+                </span>
+              )}
+              {(() => {
+                const leftImage = comparison.beforeOnLeft
+                  ? comparison.beforeImage
+                  : comparison.afterImage;
+                const rightImage = comparison.beforeOnLeft
+                  ? comparison.afterImage
+                  : comparison.beforeImage;
+
+                return (
+                  <>
+                    <img
+                      src={`/images/${rightImage}`}
+                      alt={`After ${comparison.title}`}
+                      className="absolute inset-0 w-full h-full object-cover cursor-pointer"
+                      onClick={() =>
+                        comparison.is360
+                          ? openComparison360(comparison)
+                          : window.open(`/images/${rightImage}`, "_blank")
+                      }
+                    />
+                    <div
+                      className="absolute inset-0 overflow-hidden cursor-pointer"
+                      style={{
+                        clipPath: `inset(0 ${100 - sliderPositions[index]}% 0 0)`,
+                      }}
+                      onClick={() =>
+                        comparison.is360
+                          ? openComparison360(comparison)
+                          : window.open(`/images/${leftImage}`, "_blank")
+                      }
+                    >
+                      <img
+                        src={`/images/${leftImage}`}
+                        alt={`Before ${comparison.title}`}
+                        className="w-full h-full object-cover"
+                        style={{ position: "absolute", top: 0, left: 0 }}
+                      />
+                    </div>
+                  </>
+                );
+              })()}
               <div
                 className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize z-10"
                 style={{ left: `${sliderPositions[index]}%` }}
@@ -280,6 +317,18 @@ const Feedbacks = () => {
               <div className="absolute bottom-4 left-4 liquid-glass-pill text-white px-3 py-1 rounded-full text-xs font-mono">
                 {Math.round(sliderPositions[index])}%
               </div>
+              {comparison.is360 && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openComparison360(comparison);
+                  }}
+                  className="absolute bottom-4 right-4 z-20 liquid-glass-pill text-white hover:text-[#d4a373] border border-white/25 hover:border-[#d4a373]/60 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-colors"
+                >
+                  360° View
+                </button>
+              )}
             </div>
             <div className="mt-4 px-1">
               <h3 className="font-serif text-xl sm:text-2xl text-white font-medium">
@@ -478,25 +527,57 @@ const Feedbacks = () => {
       {/* 360 Viewer Modal */}
       {selected360Image && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md">
-          {/* Close button */}
-          <button
-            onClick={() => setSelected360Image(null)}
-            className="absolute top-6 right-6 text-white hover:text-[#d4a373] z-[101] liquid-glass-pill rounded-full p-3 transition-transform hover:scale-110"
-          >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+          {/* Top-right controls: single Render/Viewport toggle button + Close button */}
+          <div className="absolute top-6 right-6 z-[101] flex items-center gap-3 flex-wrap justify-end">
+            {selected360Image.beforeImage && selected360Image.afterImage && (
+              <button
+                type="button"
+                onClick={() =>
+                  setViewMode((prev) => (prev === "render" ? "viewport" : "render"))
+                }
+                title="Switch between Render View and Viewport View"
+                className={`liquid-glass-pill px-4 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold flex items-center gap-2 border transition-all ${
+                  viewMode === "render"
+                    ? "border-[#d4a373]/60 text-[#d4a373] hover:bg-[#d4a373] hover:text-black"
+                    : "border-white/30 text-white hover:border-[#d4a373]/60 hover:text-[#d4a373]"
+                }`}
+              >
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"
+                  />
+                </svg>
+                {viewMode === "render" ? "Render View" : "Viewport View"}
+              </button>
+            )}
+
+            <button
+              onClick={() => setSelected360Image(null)}
+              className="text-white hover:text-[#d4a373] liquid-glass-pill rounded-full p-3 transition-transform hover:scale-110"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M6 18L18 6M6 6l12 12"
-              ></path>
-            </svg>
-          </button>
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M6 18L18 6M6 6l12 12"
+                ></path>
+              </svg>
+            </button>
+          </div>
 
           {/* Left Arrow */}
           {selected360Image.images && selected360Image.images.length > 1 && (
@@ -556,30 +637,41 @@ const Feedbacks = () => {
 
           {/* Canvas container */}
           <div className="w-full h-full relative cursor-grab active:cursor-grabbing">
-            <Suspense
-              fallback={
-                <div className="flex items-center justify-center h-full text-white font-mono text-sm">
-                  Loading 360° View...
-                </div>
-              }
+            <Canvas
+              camera={{
+                position: selected360Image.initialCameraPos || [0, 0, 0.1],
+                fov: 70,
+              }}
             >
-              <Canvas camera={{ position: [0, 0, 0.1], fov: 70 }}>
-                <OrbitControls
-                  enableZoom={false}
-                  enablePan={false}
-                  enableDamping={true}
-                  dampingFactor={0.05}
-                  rotateSpeed={-0.5}
-                />
-                <ZoomHandler />
+              <OrbitControls
+                enableZoom={false}
+                enablePan={false}
+                enableDamping={true}
+                dampingFactor={0.05}
+                rotateSpeed={-0.5}
+              />
+              <ZoomHandler />
+              <Suspense
+                fallback={
+                  <Html center>
+                    <div className="liquid-glass-pill text-white px-5 py-2 rounded-full font-mono text-xs whitespace-nowrap">
+                      Loading 360° View...
+                    </div>
+                  </Html>
+                }
+              >
                 <Panorama
-                  url={`/images/${selected360Image.images
-                      ? selected360Image.images[selected360Image.currentIndex]
-                      : selected360Image
+                  url={`/images/${selected360Image.beforeImage && selected360Image.afterImage
+                      ? viewMode === "render"
+                        ? selected360Image.afterImage
+                        : selected360Image.beforeImage
+                      : selected360Image.images
+                        ? selected360Image.images[selected360Image.currentIndex]
+                        : selected360Image
                     }`}
                 />
-              </Canvas>
-            </Suspense>
+              </Suspense>
+            </Canvas>
 
             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none">
               <div className="liquid-glass-pill text-white px-5 py-2 rounded-full text-xs font-mono tracking-wider backdrop-blur-md">
