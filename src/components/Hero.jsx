@@ -9,17 +9,22 @@ const Hero = () => {
       {/* Main Content Container */}
       <div className={`relative z-10 max-w-7xl mx-auto ${styles.paddingX} w-full flex flex-col justify-center`}>
         <div className="max-w-2xl mt-6 sm:mt-12">
-          {/* Kicker */}
+          {/* Kicker & Title */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="flex items-center gap-2 mb-3"
+            className="mb-4"
           >
-            <span className="w-6 h-[1.5px] bg-[#d4a373]" />
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#d4a373] font-medium">
-              3D ARTIST · UNREAL DEVELOPER
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-[1.5px] bg-[#d4a373] shrink-0" />
+              <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#d4a373] font-medium">
+                AI-Integrated Junior Unreal Generalist
+              </span>
+            </div>
+            <p className="mt-1.5 pl-8 font-mono text-[11px] sm:text-xs tracking-[0.12em] text-neutral-300/90 leading-relaxed">
+              Blender | Unreal Engine | MCP | AI Workflows | Architectural Visualization
+            </p>
           </motion.div>
 
           {/* Heading */}

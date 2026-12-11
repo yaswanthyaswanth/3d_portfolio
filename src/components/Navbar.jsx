@@ -44,8 +44,8 @@ const Navbar = () => {
             <span className="font-serif text-white text-base sm:text-lg font-medium tracking-tight leading-none">
               Yaswanth
             </span>
-            <span className="text-[9px] font-mono tracking-[0.22em] text-[#a1a1aa] uppercase mt-1">
-              UNREAL / 3D
+            <span className="text-[9px] font-mono tracking-[0.2em] text-[#a1a1aa] uppercase mt-1">
+              AI · UNREAL GENERALIST
             </span>
           </div>
         </Link>
